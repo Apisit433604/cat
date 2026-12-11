@@ -10,7 +10,7 @@
 
 <body id="top">
 
-    <!-- 1. แถบเมนูด้านบน (ซ้าย: ชื่อบทเรียน / ขวา: เมนู 5 รายการ ตามโครงสร้างตัวอย่าง) -->
+    <!-- 1. แถบเมนูด้านบน -->
     <header class="navbar">
         <div class="nav-container">
             <a href="#top" class="brand-logo">Animals and Their Names</a>
@@ -24,9 +24,9 @@
         </div>
     </header>
 
-    <!-- 2. ส่วนแบนเนอร์หลักเต็มความกว้าง (Hero Banner ธีมทุ่งหญ้าสดใส) -->
+    <!-- 2. ส่วนแบนเนอร์หลักเต็มความกว้าง -->
     <section class="hero-banner">
-        <img src="cat/eaea3391-f627-4044-b6ef-77654d67b9c1.jpg"
+        <img src="images/animals.jpg"
             alt="Cartoon animals including cat, dog, rabbit, elephant, monkey, and lion in a sunny meadow"
             class="hero-bg">
         <div class="hero-overlay">
@@ -53,22 +53,42 @@
             </ul>
         </section>
 
-        <!-- คำศัพท์สัตว์น่ารู้ -->
+        <!-- คำศัพท์สัตว์น่ารู้ (กดเลือกชื่อสัตว์เพื่อเปลี่ยนภาพได้) -->
         <section id="vocabulary" class="card-section">
             <h2>คำศัพท์สัตว์น่ารู้ (Animal Vocabulary)</h2>
-            <p>ตัวอย่างภาพสัตว์ประกอบการเรียนรู้:</p>
+            <p>ภาพสัตว์ประกอบการเรียนรู้ (คลิกที่ชื่อสัตว์ด้านล่างเพื่อเปลี่ยนรูปภาพ):</p>
 
             <div class="sample-image">
-                <img src="images/cat.jpg" alt="A cute orange cat sitting and looking forward" width="300">
+                <img id="animal-preview" src="images/cat.jpeg" alt="A cute orange cat sitting and looking forward"
+                    width="320">
+                <p id="animal-caption" class="preview-label">Cat - แมว</p>
             </div>
 
             <ul class="vocab-list">
-                <li><strong>Cat</strong> - แมว</li>
-                <li><strong>Dog</strong> - สุนัข</li>
-                <li><strong>Rabbit</strong> - กระต่าย</li>
-                <li><strong>Elephant</strong> - ช้าง</li>
-                <li><strong>Monkey</strong> - ลิง</li>
-                <li><strong>Lion</strong> - สิงโต</li>
+                <li class="active"
+                    onclick="showAnimal(this, 'images/cat.jpeg', 'A cute orange cat sitting and looking forward', 'Cat - แมว')">
+                    <strong>Cat</strong> - แมว
+                </li>
+                <li
+                    onclick="showAnimal(this, 'images/dog.jpeg', 'A cute golden-cream dog sitting and looking forward', 'Dog - สุนัข')">
+                    <strong>Dog</strong> - สุนัข
+                </li>
+                <li
+                    onclick="showAnimal(this, 'images/rabbit.jpeg', 'A cute light-brown rabbit sitting and looking forward', 'Rabbit - กระต่าย')">
+                    <strong>Rabbit</strong> - กระต่าย
+                </li>
+                <li
+                    onclick="showAnimal(this, 'images/elephant.jpeg', 'A cute grey baby elephant standing and smiling', 'Elephant - ช้าง')">
+                    <strong>Elephant</strong> - ช้าง
+                </li>
+                <li
+                    onclick="showAnimal(this, 'images/monkey.jpeg', 'A cute brown monkey sitting and waving', 'Monkey - ลิง')">
+                    <strong>Monkey</strong> - ลิง
+                </li>
+                <li
+                    onclick="showAnimal(this, 'images/lion.jpeg', 'A cute golden-orange lion cub standing and smiling', 'Lion - สิงโต')">
+                    <strong>Lion</strong> - สิงโต
+                </li>
             </ul>
         </section>
 
@@ -93,13 +113,29 @@
                 </a>
             </p>
             <p class="credit-text">
-                ภาพประกอบ: Animal Vocabulary Pictures (animals.jpg) สร้างโดย นางสาวปริษา ยีหม ด้วย Generative AI
+                ภาพประกอบ: Animal Vocabulary Pictures สร้างโดย นางสาวปริษา ยีหรีม ด้วย Generative AI
                 เพื่อการศึกษาเท่านั้น
             </p>
             <p class="back-to-top"><a href="#top">▲ กลับขึ้นด้านบน</a></p>
         </footer>
 
     </main>
+
+    <!-- สคริปต์เปลี่ยนรูปภาพเมื่อคลิกชื่อสัตว์ -->
+    <script>
+        function showAnimal(element, imgSrc, imgAlt, labelText) {
+            const previewImg = document.getElementById('animal-preview');
+            const captionText = document.getElementById('animal-caption');
+
+            previewImg.src = imgSrc;
+            previewImg.alt = imgAlt;
+            captionText.textContent = labelText;
+
+            const allItems = document.querySelectorAll('.vocab-list li');
+            allItems.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
 
 </body>
 

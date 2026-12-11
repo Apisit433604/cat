@@ -17,7 +17,7 @@ body {
     line-height: 1.7;
 }
 
-/* 1. แถบเมนูด้านบนสีขาวสะอาดตา ขอบล่างสีเขียวทุ่งหญ้า */
+/* 1. แถบเมนูด้านบน */
 .navbar {
     background-color: #FFFFFF;
     border-bottom: 4px solid #8CC63F;
@@ -68,7 +68,7 @@ body {
     color: #D97706;
 }
 
-/* 2. ส่วนแบนเนอร์หลักเต็มความกว้าง (Hero Banner) */
+/* 2. ส่วนแบนเนอร์หลักเต็มความกว้าง */
 .hero-banner {
     position: relative;
     width: 100%;
@@ -196,18 +196,34 @@ h2 {
     top: 9px;
 }
 
-/* ภาพแมวและคำศัพท์ */
+/* กรอบแสดงภาพสัตว์ตัวอย่าง */
 .sample-image {
     text-align: center;
-    margin: 18px 0;
+    margin: 20px 0 24px 0;
 }
 
 .sample-image img {
-    border-radius: 18px;
-    border: 4px solid #F6B93B;
-    box-shadow: 0 6px 14px rgba(141, 91, 60, 0.15);
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    border: 5px solid #F6B93B;
+    box-shadow: 0 8px 18px rgba(141, 91, 60, 0.18);
+    transition: transform 0.25s ease;
 }
 
+.preview-label {
+    display: inline-block;
+    background-color: #FFF4D4;
+    color: #8D5B3C;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 6px 22px;
+    border-radius: 20px;
+    border: 2px solid #F6B93B;
+    margin-top: 12px;
+}
+
+/* การ์ดคำศัพท์สัตว์ (กดเลือกได้) */
 .vocab-list {
     list-style: none;
     padding-left: 0;
@@ -224,6 +240,25 @@ h2 {
     padding: 12px 16px 12px 42px;
     position: relative;
     font-size: 1.1rem;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+}
+
+.vocab-list li:hover {
+    background-color: #FFF4D4;
+    transform: translateY(-2px);
+}
+
+.vocab-list li.active {
+    background-color: #F6B93B;
+    color: #FFFFFF;
+    border-color: #D97706;
+    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
+}
+
+.vocab-list li.active strong {
+    color: #FFFFFF;
 }
 
 .vocab-list li::before {
