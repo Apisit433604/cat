@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Mali', 'Fredoka', sans-serif;
+    background-color: #EFF9FD;
+    color: #3B3934;
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+}
+
+/* 1. แถบเมนูด้านบนสีขาวสะอาดตา ขอบล่างสีเขียวทุ่งหญ้า */
+.navbar {
+    background-color: #FFFFFF;
+    border-bottom: 4px solid #8CC63F;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(75, 163, 209, 0.12);
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.brand-logo {
+    font-family: 'Fredoka', cursive, sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #F39C12;
+    text-decoration: none;
+    text-shadow: 1px 1px 0px #8D5B3C;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #2C6E91;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 6px 12px;
+    border-radius: 16px;
+    transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+    background-color: #FFF4D4;
+    color: #D97706;
+}
+
+/* 2. ส่วนแบนเนอร์หลักเต็มความกว้าง (Hero Banner) */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    overflow: hidden;
+    border-bottom: 6px solid #F6B93B;
+}
+
+.hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    display: block;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(28, 78, 108, 0.72) 0%, rgba(28, 78, 108, 0.35) 60%, rgba(28, 78, 108, 0.1) 100%);
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 28px;
+    color: #FFFFFF;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #8CC63F;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 0 #5D8E22;
+}
+
+.hero-content h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 3.1rem;
+    margin: 0 0 12px 0;
+    color: #FFD166;
+    text-shadow: 2px 3px 0px #5C3A21;
+    line-height: 1.15;
+}
+
+.hero-content p {
+    max-width: 540px;
+    font-size: 1.05rem;
+    margin: 0 0 22px 0;
+    color: #F7FCFF;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.hero-btn {
+    display: inline-block;
+    background-color: #F39C12;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 11px 26px;
+    border-radius: 25px;
+    box-shadow: 0 4px 0 #B97006;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.hero-btn:hover {
+    background-color: #FFA726;
+    transform: translateY(-2px);
+}
+
+/* 3. ส่วนเนื้อหาบทเรียนด้านล่าง */
+.main-content {
+    max-width: 920px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card-section {
+    background-color: #FFFFFF;
+    border-radius: 24px;
+    padding: 28px 34px;
+    margin-bottom: 26px;
+    border: 3px solid #BCE3F7;
+    box-shadow: 0 8px 20px rgba(75, 163, 209, 0.08);
+}
+
+h2 {
+    color: #366E1E;
+    background-color: #EFF9E2;
+    padding: 10px 18px;
+    border-left: 8px solid #8CC63F;
+    border-radius: 12px;
+    font-size: 1.35rem;
+    margin-top: 0;
+}
+
+/* รายการเป้าหมาย */
+.objective-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.objective-list li {
+    background-color: #F5FBFF;
+    border: 2px solid #CDEAF9;
+    border-radius: 14px;
+    padding: 10px 16px 10px 40px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.objective-list li::before {
+    content: "🌼";
+    position: absolute;
+    left: 12px;
+    top: 9px;
+}
+
+/* ภาพแมวและคำศัพท์ */
+.sample-image {
+    text-align: center;
+    margin: 18px 0;
+}
+
+.sample-image img {
+    border-radius: 18px;
+    border: 4px solid #F6B93B;
+    box-shadow: 0 6px 14px rgba(141, 91, 60, 0.15);
+}
+
+.vocab-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.vocab-list li {
+    background-color: #FFFDF4;
+    border: 2px solid #F6B93B;
+    border-radius: 16px;
+    padding: 12px 16px 12px 42px;
+    position: relative;
+    font-size: 1.1rem;
+}
+
+.vocab-list li::before {
+    content: "🐾";
+    position: absolute;
+    left: 13px;
+    top: 11px;
+}
+
+.vocab-list strong {
+    color: #D97706;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.25rem;
+}
+
+/* ขั้นตอนกิจกรรม */
+.activity-steps {
+    background-color: #F4FBE8;
+    border: 2px solid #A3CB38;
+    border-radius: 18px;
+    padding: 20px 25px 20px 45px;
+    margin-bottom: 0;
+}
+
+.activity-steps li {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #2B5419;
+}
+
+/* ส่วนท้าย */
+.footer-section a {
+    color: #247BA0;
+    font-weight: 700;
+}
+
+.credit-text {
+    font-size: 0.85rem;
+    color: #6E6A61;
+    margin-top: 16px;
+}
+
+.back-to-top {
+    text-align: center;
+    margin: 22px 0 0 0;
+}
+
+.back-to-top a {
+    display: inline-block;
+    background-color: #8CC63F;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 10px 26px;
+    border-radius: 25px;
+    box-shadow: 0 4px 0 #5E8C24;
+}
+
+.back-to-top a:hover {
+    background-color: #77AE30;
+}
